@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noah Wondwossen Portfolio</title>
+<meta name="description" content="Mechanical engineering portfolio of Noah Wondwossen, University of Virginia, May 2028. CAD, 3D printed hardware, testing, and redesign.">
+<meta property="og:title" content="Noah Wondwossen, Mechanical Engineering Portfolio">
+<meta property="og:description" content="CAD models turned into hardware, then improved by what breaks or doesn’t fit.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
+<style>
+/* White ground, one accent taken from the blue printed housing, CAD and hardware carry the page */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1114);--ink:light-dark(#14171c,#eceef1);--soft:light-dark(#525963,#a9b0ba);--panel:light-dark(#f1f2f3,#1a1d22);--line:light-dark(#d5d8dc,#343941);--blue:light-dark(#0a4bd0,#86adff);--fill:#0a4bd0;--old:light-dark(#b4bac2,#59616d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+h1,h2{font-weight:650;font-stretch:108%;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;font-weight:650;line-height:1.3}
+a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}figcaption,.small{font-size:15px;line-height:1.5;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:10px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:clamp(14px,3vw,30px);min-height:58px}
+.top a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px}.top a:hover{color:var(--blue)}
+.top a:first-child{font-weight:650;margin-right:auto}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,56px)}
+.hero p{margin-top:18px}.hero .lead{font-size:clamp(18px,1.7vw,20px);line-height:1.5}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--fill);background:var(--fill);color:#fff;font-weight:600;text-decoration:none;border-radius:3px}
+.btn.two{background:none;color:var(--ink);border-color:var(--line)}.btn:hover{border-color:var(--ink)}
+.shot{background:#eef0f4;border-radius:4px;overflow:hidden}.shot img{width:100%}
+.hero figcaption{margin-top:10px}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.top a{font-size:15px}.top .in{gap:13px}}@media(max-width:420px){.top a:first-child{font-size:0}.top a:first-child::before{content:"Noah W.";font-size:15px}}
+</style>
+<a class="skip" href="#work">Skip to projects</a>
+<nav class="top" id="top" aria-label="Main"><div class="in"><a href="#top">Noah Wondwossen</a><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></div></nav>
+
+<main>
+<header class="hero"><div class="in">
+<div>
+<h1>Noah Wondwossen</h1>
+<p class="small" style="margin-top:12px">Mechanical Engineering, University of Virginia, May 2028</p>
+<p class="lead">I turn CAD models into hardware, then use what breaks or doesn’t fit to improve the next design. My work ranges from a test fixture for biomechanics research to a race vehicle that shed 34% of its mass.</p>
+<p class="small">Looking for a Summer 2027 internship in mechanical design, product development, manufacturing, or R&amp;D.</p>
+<div class="act"><a class="btn" href="#work">Explore projects</a><a class="btn two" href="#resume">View résumé</a><a class="btn two" href="mailto:noahwossen24@gmail.com">Email me</a></div>
+</div>
+<figure><img src="img/racer-bench.jpg" width="1500" height="1085" style="width:100%;border-radius:4px" alt="Partly assembled race vehicle on a workbench: blue 3D printed chassis rails, steel bearings in round seats, two extension springs, a black perforated plate across the middle, and yellow wheels with black tires.">
+<figcaption>The race vehicle partway through assembly. I designed the blue printed chassis, its bearing seats, and the shaft locations.</figcaption></figure>
+</div></header>
+
+<style>
+.work{background:var(--panel)}.work .in{padding-block:clamp(36px,5vw,60px)}
+.idx{list-style:none;padding:0;margin-top:22px;border-top:2px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;align-items:baseline}
+.idx b{font-size:20px;line-height:1.25;font-weight:650}.idx a:hover b{color:var(--blue);text-decoration:underline}
+.idx span{font-size:16px;line-height:1.45}.idx span:nth-child(2){color:var(--soft)}
+@media(max-width:680px){.idx a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work" id="work"><div class="in"><h2>Projects</h2>
+<ul class="idx">
+<li><a href="#headform"><b>From a finite element mesh to a testable headform</b><span>Mechanical CAD, assembly, and redesign</span><span>First assembly in about a month, then a redesign from four printed parts to two.</span></a></li>
+<li><a href="#racer"><b>Cutting vehicle mass while reinforcing a failing rod</b><span>Chassis and drivetrain integration</span><span>The team’s vehicle went from 94 g to 62 g and placed top five of 30+ teams.</span></a></li>
+<li><a href="#housing"><b>Designing a removable camera housing under 3 g</b><span>CAD and four printed prototypes</span><span>The final housing weighed under 3 g. Eye tracking was never demonstrated.</span></a></li>
+<li><a href="#rover"><b>Planning a Mars cave rover around a fixed launch window</b><span>Schedule, basis of estimate, and NX part models</span><span>24 major task groups across four lifecycle phases.</span></a></li>
+</ul></div></section>
+
+<style>
+.case{border-top:1px solid var(--line)}.case>.in{padding-block:clamp(44px,6vw,84px)}
+.meta{color:var(--soft);font-size:16px;margin-top:12px}
+.open{font-size:clamp(19px,2vw,22px);line-height:1.45;margin-top:20px;max-width:44em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);margin-top:34px;align-items:start}
+.txt{display:grid;gap:24px}.txt p{margin-top:6px;max-width:38em}
+.back{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:32px}.back a{display:flex;align-items:center;min-height:44px}
+.fig{background:var(--panel);border-radius:4px;padding:clamp(18px,2.4vw,28px)}
+.bar{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+.bar i{display:flex;align-items:center;height:58px;padding-left:14px;font-style:normal;font-size:26px;font-weight:650;background:var(--old);color:#14171c}
+:root[data-theme=dark] .bar i{color:#fff}.bar i.now,:root .bar i.now{background:var(--fill);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{color:#fff}}
+.fig .small{margin-top:16px}.side{display:grid;gap:28px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.stats dt{font-size:15px;line-height:1.4;color:var(--soft)}.stats dd{font-size:30px;font-weight:650;line-height:1.15}.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:680px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.pair img{width:100%;border-radius:4px}.pair figcaption{margin-top:8px}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.cmp thead th{border-bottom:2px solid var(--ink)}.cmp tbody th{font-weight:400;color:var(--soft);width:28%}.cmp .n{font-size:34px;font-weight:650;line-height:1}.cmp td.n:last-child{color:var(--blue)}
+.cmp tr:last-child>*{border-bottom:0}
+@media(max-width:600px){.cmp th,.cmp td{font-size:15px;padding-right:8px}}
+</style>
+<article class="case" id="headform"><div class="in">
+<h2>From a finite element mesh to a testable headform</h2>
+<p class="meta">U.S. Army Research Laboratory, then the UVA Center for Applied Biomechanics</p>
+<p class="open">I built the first assembly in about a month. After testing exposed a weak joint, I redesigned it from four printed parts to two.</p>
+<div class="cols"><div class="txt">
+<div><h3>The original build</h3><p class="small">Mechanical Engineering Intern, U.S. Army Research Laboratory. May to August 2026</p><p>I owned the CAD and assembly. I repaired and simplified an existing LS-DYNA mesh, then converted it to solid parts in Fusion 360. Four PLA pieces fit the printer’s build volume. After about five iterations, the design had 18 possible flush-mount sensor locations, which the team populated selectively. I also drew the metal base and mounting bar. A machinist made them without drawing revisions, and everything fit on the first attempt. The team then ran preliminary blast tests with it.</p></div>
+<div><h3>The redesign</h3><p class="small">Undergraduate Research Intern, UVA Center for Applied Biomechanics. August 2026 to present</p><p>Fastening tabs fractured after roughly five trials. My working explanation is that pressure entered the joint gaps, so I moved the seam under the chin. In SolidWorks, I replaced the tabs with brackets and heat-set inserts. Even a larger printer required scaling the model down 5%, so I adjusted the neck first to preserve the ANSUR II 50th-percentile male circumference.</p></div>
+<div><h3>What’s still open</h3><p>The redesign is printed and assembled. Whether it lasts longer still has to be tested.</p></div>
+</div>
+<div class="side"><div class="pair"><figure><img src="img/headform-original.jpg" width="648" height="864" alt="White 3D printed headform and upper torso on a desk, wearing a gray-green combat helmet. Small sensor ports are visible on the face."><figcaption>Original ARL build, printed and wearing a helmet. Three of the sensor ports show on the face.</figcaption></figure><figure><img src="img/headform-pieces.jpg" width="412" height="342" alt="Exploded CAD view of the original headform and torso, split into four faceted pieces."><figcaption>The four original pieces, still showing the mesh they came from.</figcaption><img src="img/headform-uva.jpg" width="960" height="600" style="margin-top:20px" alt="Smooth gray digital model of the later headform lying on its side, with a round mounting plate at the neck."><figcaption>The later UVA headform model, with its mounting plate at the neck.</figcaption></figure></div><div class="fig"><h3>What changed between builds</h3>
+<table class="cmp"><thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Feature</span></th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead><tbody>
+<tr><th scope="row">Printed parts</th><td class="n">4</td><td class="n">2</td></tr>
+<tr><th scope="row">Fastening locations</th><td class="n">9</td><td class="n">4</td></tr>
+<tr><th scope="row">Joint</th><td>Upper tabs</td><td>Brackets and heat-set inserts, seam under the chin</td></tr>
+<tr><th scope="row">Evidence</th><td>Tabs fractured after about five trials</td><td>Printed and assembled, durability not yet verified</td></tr>
+</tbody></table></div></div>
+</div>
+<p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
+</div></article>
+
+<article class="case" id="racer"><div class="in">
+<h2>Cutting vehicle mass while reinforcing a failing rod</h2>
+<p class="meta">Potential Energy Propulsion Racer, chassis and drivetrain integration. September to December 2025</p>
+<p class="open">I removed material from lightly loaded sections and reinforced the part that kept breaking.</p>
+<div class="cols"><div class="txt">
+<div><h3>Laying out the chassis</h3><p>Springs powered the drivetrain and a supercapacitor powered the propeller. A teammate designed the gears. I owned the chassis, bearing seats, and shaft locations, which meant setting gear center distances with room for backlash. We put the propeller and capacitor toward the front to offset the rear-mounted gears.</p></div>
+<div><h3>Taking mass out where the load was low</h3><p>Our team prioritized obstacle traversal and total competition points. I worked through seven physical design iterations, some partial prints and some full, all in PLA. Structural cutouts, thinner walls, and lower infill in non-load-bearing areas took 32 g off the complete vehicle.</p></div>
+<div><h3>Adding it back at the rod</h3><p>One rod kept fracturing. I calculated the spring forces with Hooke’s law, measured them, and checked the rod’s factor of safety in SolidWorks Simulation. Then I changed its geometry and raised its infill. We saw no more rod fractures in later testing. The material I added there weighed less than what came off everywhere else, so the total still dropped.</p></div>
+</div>
+<div class="side"><figure><div class="shot"><img src="img/racer-cad.jpg" width="800" height="575" alt="SolidWorks assembly of a small race vehicle: a skeletal chassis with round bearing seats at the corners, a large cut-out drive gear and pinion at one end, and a flat plate with a post in the middle."></div>
+<figcaption style="margin-top:10px">The assembly in SolidWorks. Open side rails connect the round bearing seats. The gears are my teammate’s.</figcaption></figure><div class="fig"><h3>Complete vehicle mass</h3>
+<div class="bar"><span>Before</span><i style="width:100%">94 g</i></div>
+<div class="bar"><span>After</span><i class="now" style="width:66%">62 g</i></div>
+<p class="small">A 34% reduction, including the material added to the rod.</p>
+<dl class="stats"><div><dt>Official timed speed</dt><dd>7.2 mph</dd></div><div><dt>Team finish on overall points, out of 30+ teams</dt><dd>Top five</dd></div></dl></div></div>
+</div>
+<p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
+</div></article>
+
+<article class="case" id="housing"><div class="in">
+<h2>Designing a removable camera housing under 3 g</h2>
+<p class="meta">UVA Biology collaboration, course project, mechanical designer. January to May 2025</p>
+<div class="cols" style="align-items:center"><div class="txt">
+<div><h3>Fitting optics on a mouse</h3><p>The research goal was to observe where mice look without physically restraining them. I owned the CAD and designed four FDM prototypes in Fusion 360. The first was oversized, so I used mouse head measurements and reflection angles to place the cameras and infrared mirrors while shrinking the housing. The final removable housing weighed under 3 g, not counting electronics.</p></div>
+<div><h3>Where it stopped</h3><p>The camera wiring didn’t work with the computer interface we had, and we ran out of time. We never demonstrated working eye tracking. Next time, I’d bench-test the camera connection and set the size envelope before refining the housing.</p></div>
+</div>
+<figure><img src="img/mice-print.jpg" width="452" height="452" style="width:100%;max-width:452px;border-radius:4px" alt="Blue 3D printed housing with three open bays in a row and a thin angled arm on each side ending in a small flat block."><figcaption style="margin-top:10px">A printed housing prototype, with three open bays and two angled side arms.</figcaption></figure>
+</div>
+<p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
+</div></article>
+
+<style>
+.ph{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:34px}
+.ph li{background:var(--panel);padding:20px 18px 22px;line-height:1.35}.ph li:nth-child(2){background:var(--fill);color:#fff}
+.ph b{display:block;font-size:19px;font-weight:650}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.nx figure>div{background:#fff;border:1px solid var(--line);border-radius:4px;height:230px;display:grid;place-items:center;padding:8px}.nx img{max-height:212px;width:auto;object-fit:contain}.nx figcaption{margin-top:8px}
+@media(max-width:680px){.ph,.nx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article class="case" id="rover"><div class="in">
+<h2>Planning a Mars cave rover around a fixed launch window</h2>
+<p class="meta">NASA L’SPACE Mission Concept Academy, program analyst on a student mission design team. September to December 2025</p>
+<ol class="ph"><li><b>Final design and fabrication</b></li><li><b>Integration, test, and launch</b></li><li><b>Operations</b></li><li><b>Closeout</b></li></ol>
+<p class="small" style="margin-top:10px">Conceptual order of the four phases. Widths don’t represent durations. The launch date in the second phase was the fixed point.</p>
+<div class="cols"><div><h3>Working back from launch</h3><p style="margin-top:6px">T.R.A.C.E.R. was our student team’s proposal for a rover to explore Martian caves. I co-developed the integrated schedule, with 24 major task groups across four lifecycle phases. I also wrote the Schedule Basis of Estimate in the team’s 153-page Preliminary Design Review, which explains the assumptions behind the dates.</p></div>
+<div><h3>One dependency that mattered</h3><p style="margin-top:6px">The plan settled how subsystems connect before fabrication and avionics work ran in parallel. Otherwise, a late change to one could force rework on the other. We carried 10 to 15% schedule margin to protect launch readiness. This was a plan on paper, and no flight hardware was built.</p></div></div>
+<h3 style="margin-top:36px">Modeling the concept</h3><p style="margin-top:6px;max-width:44em">I also modeled the rover’s chassis, instrument mast head, and wheels in Siemens NX.</p>
+<div class="nx"><figure><div><img src="img/rover-chassis.jpg" width="704" height="379" alt="NX model of an open-topped box chassis on angled support legs."></div><figcaption>Chassis</figcaption></figure><figure><div><img src="img/rover-mast.jpg" width="697" height="436" alt="NX model of the instrument mast head, with one large round opening, two smaller mounts, and a panel on top marked solar panel."></div><figcaption>Instrument mast head</figcaption></figure><figure><div><img src="img/rover-wheel.jpg" width="344" height="368" alt="NX model of a wide wheel with a central hub and a ring of holes."></div><figcaption>Wheel</figcaption></figure></div>
+<p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
+</div></article>
+
+<style>
+.about{background:var(--panel)}.about .in{padding-block:clamp(44px,6vw,76px)}.about .cols{margin-top:22px}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}.facts dt{font-size:15px;color:var(--soft)}
+.contact{background:var(--fill);color:#fff}.contact .in{padding-block:clamp(44px,6vw,76px)}
+.contact a{color:#fff}.contact .mail{display:inline-block;font-size:clamp(21px,3.6vw,38px);font-weight:650;margin-top:16px;overflow-wrap:anywhere}
+.contact p{margin-top:14px}.contact :focus-visible{outline-color:#fff}
+</style>
+<section class="about" id="about"><div class="in"><h2>About</h2><div class="cols">
+<div><p>I’m a mechanical engineering student at the University of Virginia, based in Lorton, VA. Most of my work so far has been designing parts, printing them, and revising them after testing.</p>
+<p style="margin-top:14px">Beyond the tools in the projects above, I’ve used MATLAB for coursework and data analysis, laser cutting, precision metrology, and design for manufacturing and assembly.</p></div>
+<dl class="facts"><div><dt>Degree</dt><dd>B.S. Mechanical Engineering, expected May 2028</dd></div><div><dt>GPA</dt><dd>3.65/4.00, Dean’s List for five semesters</dd></div><div><dt>Certification</dt><dd>Certified SOLIDWORKS Associate (CSWA)</dd></div></dl>
+</div></div></section>
+<section class="case" id="resume"><div class="in"><h2>Résumé</h2>
+<div class="act" style="margin-top:18px"><a class="btn" href="Noah_Wondwossen_Resume.pdf" download>Download PDF</a><a class="btn two" href="Noah_Wondwossen_Resume.pdf">Open PDF</a></div>
+<div style="overflow-x:auto;margin-top:22px;border:1px solid var(--line);background:#fff" tabindex="0" role="region" aria-label="Résumé page"><img src="img/resume.png" width="1365" height="1740" style="width:100%;min-width:640px" alt="One-page résumé of Noah Wondwossen covering education, experience, projects, and technical skills. The same work is described in the project sections above."></div></div></section>
+</main>
+<footer class="contact" id="contact"><div class="in"><h2>Contact</h2>
+<a class="mail" href="mailto:noahwossen24@gmail.com">noahwossen24@gmail.com</a>
+<p><a href="https://www.linkedin.com/in/noah-wondwossen-593a2a325/">Noah Wondwossen on LinkedIn</a></p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body></html>
