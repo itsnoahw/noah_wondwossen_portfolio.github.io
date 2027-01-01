@@ -66,6 +66,7 @@ img{display:block;max-width:100%;height:auto}figcaption,.small{font-size:15px;li
 <ul class="idx">
 <li><a href="#headform"><b>From a finite element mesh to a testable headform</b><span>Mechanical CAD, assembly, and redesign</span><span>First assembly in about a month, then a redesign from four printed parts to two.</span></a></li>
 <li><a href="#racer"><b>Cutting vehicle mass while reinforcing a failing rod</b><span>Chassis and drivetrain integration</span><span>The team’s vehicle went from 94 g to 62 g and placed top five of 30+ teams.</span></a></li>
+<li><a href="#thermal"><b>Choosing a temperature sensor for a heat exchanger</b><span>Calibration, uncertainty, and MATLAB analysis</span><span>The thermistor was fast enough for startup but not yet accurate enough for steady use.</span></a></li>
 <li><a href="#housing"><b>Designing a removable camera housing under 3 g</b><span>CAD and four printed prototypes</span><span>The final housing weighed under 3 g. Eye tracking was never demonstrated.</span></a></li>
 <li><a href="#rover"><b>Planning a Mars cave rover around a fixed launch window</b><span>Schedule, basis of estimate, and NX part models</span><span>24 major task groups across four lifecycle phases.</span></a></li>
 </ul></div></section>
@@ -133,6 +134,27 @@ img{display:block;max-width:100%;height:auto}figcaption,.small{font-size:15px;li
 <div class="bar"><span>After</span><i class="now" style="width:66%">62 g</i></div>
 <p class="small">A 34% reduction, including the material added to the rod.</p>
 <dl class="stats"><div><dt>Official timed speed</dt><dd>7.2 mph</dd></div><div><dt>Team finish on overall points, out of 30+ teams</dt><dd>Top five</dd></div></dl></div></div>
+</div>
+<p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
+</div></article>
+
+<article class="case" id="thermal"><div class="in">
+<h2>Choosing a temperature sensor for a heat exchanger</h2>
+<p class="meta">UVA Thermal Fluids Lab, course project, four-person team. Fall 2026</p>
+<p class="open">Our team compared three sensors for a prototype heat exchanger, during startup and steady operation. We recommended the thermistor for startup trials, but not yet for steady use.</p>
+<div class="cols"><div class="txt">
+<div><h3>What I did</h3><p>I did the analysis in MATLAB: least-squares calibration fits, error and uncertainty estimates, and transient response. I also calibrated instruments, collected data with an NI myDAQ and LabVIEW, and compared the results with theory. I worked with my teammates on the measurement circuit and the LabVIEW program, and coauthored the nine-page report.</p></div>
+<div><h3>Why the answer was split</h3><p>The thermistor reached 63% of the temperature change in 2.03 s and 95% in 5.19 s, inside the 5 s and 15 s limits. Its approximate 95% uncertainty was ±1.65 °C, which missed the ±1.0 °C target. We also tested it only to 85 °C, short of the required 100 °C.</p></div>
+<div><h3>What’s still open</h3><p>Each sensor had six calibration readings. The thermistor and RTD curves were fit and checked with the same six points. The thermistor needs validation across 0 to 100 °C with new data. The thermocouple’s reference-junction compensation needs checking, and its response should be sampled at 100 Hz or higher instead of 10 Hz.</p></div>
+</div>
+<div class="side"><figure><img src="img/thermal-circuit.jpg" width="1364" height="1141" style="width:100%;border-radius:4px" alt="White NI myDAQ data acquisition device wired with red, black, and green leads to a breadboard holding two small labeled components."><figcaption style="margin-top:10px">One of our circuits, with an NI myDAQ wired to a breadboard.</figcaption></figure><div class="fig"><h3>Time to reach 95% of the temperature change</h3>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>Thermistor</span><div style="display:flex;align-items:center;gap:12px"><i class="now" style="width:11.5%;padding:0"></i><b style="font-size:22px;white-space:nowrap">5.19 s</b></div></div>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>RTD</span><div style="display:flex;align-items:center;gap:12px"><i style="width:55%;padding:0"></i><b style="font-size:22px;white-space:nowrap">24.92 s</b></div></div>
+<p class="small">The limit was 15 s. The thermocouple was too fast to time at our 10 Hz sampling rate.</p></div><div class="fig"><h3>What we found</h3><div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Sensor</th><th scope="col">Measured</th><th scope="col">Conclusion</th></tr></thead><tbody>
+<tr><th scope="row">Thermistor</th><td>0.675 °C RMS calibration error, 0 to 85 °C</td><td>Lowest error of the three. Use for startup trials</td></tr>
+<tr><th scope="row">RTD</th><td>2.116 °C RMS calibration error, 0 to 90 °C</td><td>Too slow for startup. Recalibrate before considering it for steady use</td></tr>
+<tr><th scope="row">Type T thermocouple</th><td>Read 9.5 °C low at 80 °C</td><td>Find the cause before using it</td></tr>
+</tbody></table></div><p class="small" style="margin-top:14px">The thermistor and RTD errors show how well each curve fit our own readings, not how accurate it would be on new data.</p></div></div>
 </div>
 <p class="back"><a href="#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
 </div></article>
