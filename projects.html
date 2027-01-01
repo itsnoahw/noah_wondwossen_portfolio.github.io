@@ -10,9 +10,52 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main"><div class="in"><a href="index.html">Noah Wondwossen</a><a href="index.html">About</a><a href="experience.html">Experience</a><a href="projects.html" aria-current="page">Projects</a><a href="contact.html">Contact</a></div></nav>
 <main id="main">
-<section class="case"><div class="in"><h1>Projects</h1><ul class="list"><li><a href="temperature-sensors.html"><img src="img/thermal-circuit.jpg" alt="" loading="lazy"><div><h2>Temperature sensors for a heat exchanger</h2><p class="small">UVA Thermal Fluids Lab. Fall 2026</p><p>Calibration, uncertainty, and response time in MATLAB.</p></div></a></li>
-<li><a href="racer.html"><img src="img/racer-bench.jpg" alt="" loading="lazy"><div><h2>Potential Energy Propulsion Racer</h2><p class="small">Chassis and drivetrain integration. September to December 2025</p><p>Making a race vehicle lighter while fixing the part that kept breaking.</p></div></a></li>
-<li><a href="camera-housing.html"><img src="img/mice-print.jpg" alt="" loading="lazy"><div><h2>Gaze-tracking camera housing</h2><p class="small">UVA Biology, mechanical designer. January to May 2025</p><p>Fitting cameras and mirrors onto a mouse.</p></div></a></li>
-</ul></div></section>
+<section class="case head"><div class="in"><h1>Projects</h1><p class="back jump"><a href="#temperature-sensors">Temperature sensors</a><a href="#racer">Propulsion racer</a><a href="#camera-housing">Camera housing</a></p></div></section>
+<article class="case" id="temperature-sensors"><div class="in">
+<h2>Choosing a temperature sensor for a heat exchanger</h2>
+<p class="meta">UVA Thermal Fluids Lab, course project, four-person team. Fall 2026</p>
+<p class="open">Our team compared three sensors for a prototype heat exchanger, during startup and steady operation. The thermistor was good enough for startup trials, but not yet for steady use.</p>
+<div class="cols"><div class="txt">
+<div><h3>What I did</h3><p>I did the analysis in MATLAB: least-squares calibration fits, error and uncertainty estimates, and transient response. I also calibrated instruments, collected data with an NI myDAQ and LabVIEW, and compared the results with theory. I worked with my teammates on the measurement circuit and the LabVIEW program, and coauthored the nine-page report.</p></div>
+<div><h3>Why the answer was split</h3><p>The thermistor was fast enough. It reached 63% of the temperature change in 2.03 s, inside the 5 s limit, and it also met the limit for 95%. But its approximate 95% uncertainty was ±1.65 °C, which missed the ±1.0 °C target. We also tested it only to 85 °C, short of the required 100 °C.</p></div>
+<div><h3>What’s still open</h3><p>Each sensor had six calibration readings. The thermistor and RTD curves were fit and checked with the same six points. The thermistor needs validation across 0 to 100 °C with new data. The thermocouple’s reference-junction compensation needs checking, and its response should be sampled at 100 Hz or higher instead of 10 Hz.</p></div>
+</div>
+<div class="side"><figure><img src="img/thermal-circuit.jpg" width="1364" height="1141" style="width:100%;border-radius:4px" alt="White NI myDAQ data acquisition device wired with red, black, and green leads to a breadboard holding two small labeled components."><figcaption style="margin-top:10px">One of our circuits, with an NI myDAQ wired to a breadboard.</figcaption></figure><div class="fig"><h3>Time to reach 95% of the temperature change</h3>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>Thermistor</span><div style="display:flex;align-items:center;gap:12px"><i class="now" style="width:11.5%;padding:0"></i><b style="font-size:22px;white-space:nowrap">5.19 s</b></div></div>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>RTD</span><div style="display:flex;align-items:center;gap:12px"><i style="width:55%;padding:0"></i><b style="font-size:22px;white-space:nowrap">24.92 s</b></div></div>
+<p class="small">The limit was 15 s. The thermocouple was too fast to time at our 10 Hz sampling rate.</p></div><div class="fig"><h3>What we found</h3><div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Sensor</th><th scope="col">Measured</th><th scope="col">Conclusion</th></tr></thead><tbody>
+<tr><th scope="row">Thermistor</th><td>0.675 °C RMS calibration error, 0 to 85 °C</td><td>Lowest error of the three</td></tr>
+<tr><th scope="row">RTD</th><td>2.116 °C RMS calibration error, 0 to 90 °C</td><td>Too slow for startup. Recalibrate before considering it for steady use</td></tr>
+<tr><th scope="row">Type T thermocouple</th><td>Read 9.5 °C low at 80 °C</td><td>Find the cause before using it</td></tr>
+</tbody></table></div><p class="small" style="margin-top:14px">The thermistor and RTD errors show how well each curve fit our own readings, not how accurate it would be on new data.</p></div></div>
+</div>
+</div></article>
+<article class="case" id="racer"><div class="in">
+<h2>Cutting vehicle mass while reinforcing a failing rod</h2>
+<p class="meta">Potential Energy Propulsion Racer, chassis and drivetrain integration. September to December 2025</p>
+<div class="cols"><div class="txt">
+<div><h3>Laying out the chassis</h3><p>Springs powered the drivetrain and a supercapacitor powered the propeller. A teammate designed the gears. I owned the chassis, bearing seats, and shaft locations, which meant setting gear center distances with room for backlash. We put the propeller and capacitor toward the front to offset the rear-mounted gears.</p></div>
+<div><h3>Taking mass out where the load was low</h3><p>Our team prioritized obstacle traversal and total competition points. I worked through seven physical design iterations, some partial prints and some full, all in PLA. Structural cutouts, thinner walls, and lower infill in non-load-bearing areas made the vehicle lighter.</p></div>
+<div><h3>Adding it back at the rod</h3><p>One rod kept fracturing. I calculated the spring forces with Hooke’s law, measured them, and checked the rod’s factor of safety in SolidWorks Simulation. Then I changed its geometry and raised its infill. We saw no more rod fractures in later testing.</p></div>
+</div>
+<div class="side"><figure><img src="img/racer-bench.jpg" width="1500" height="1085" style="width:100%;border-radius:4px" alt="Partly assembled race vehicle on a workbench: blue 3D printed chassis rails, steel bearings in round seats, two extension springs, a black perforated plate across the middle, and yellow wheels with black tires.">
+<figcaption style="margin-top:10px">The race vehicle partway through assembly.</figcaption></figure><figure><div class="shot"><img src="img/racer-cad.jpg" width="800" height="575" alt="SolidWorks assembly of a small race vehicle: a skeletal chassis with round bearing seats at the corners, a large cut-out drive gear and pinion at one end, and a flat plate with a post in the middle."></div>
+<figcaption style="margin-top:10px">The assembly in SolidWorks. Open side rails connect the round bearing seats. The gears are my teammate’s.</figcaption></figure><div class="fig"><h3>Complete vehicle mass</h3>
+<div class="bar"><span>Before</span><i style="width:100%">94 g</i></div>
+<div class="bar"><span>After</span><i class="now" style="width:66%">62 g</i></div>
+<p class="small">A 34% reduction, including the material added to the rod.</p>
+<dl class="stats"><div><dt>Official timed speed</dt><dd>7.2 mph</dd></div><div><dt>Team finish on overall points, out of 30+ teams</dt><dd>Top five</dd></div></dl></div></div>
+</div>
+</div></article>
+<article class="case" id="camera-housing"><div class="in">
+<h2>Designing a removable camera housing under 3 g</h2>
+<p class="meta">UVA Biology collaboration, course project, mechanical designer. January to May 2025</p>
+<div class="cols" style="align-items:center"><div class="txt">
+<div><h3>Fitting optics on a mouse</h3><p>The research goal was to observe where mice look without physically restraining them. I owned the CAD and designed four FDM prototypes in Fusion 360. The first was oversized, so I used mouse head measurements and reflection angles to place the cameras and infrared mirrors while shrinking the housing. The final removable housing weighed under 3 g, not counting electronics.</p></div>
+<div><h3>Where it stopped</h3><p>The camera wiring didn’t work with the computer interface we had, and we ran out of time. We never demonstrated working eye tracking. Next time, I’d bench-test the camera connection and set the size envelope before refining the housing.</p></div>
+</div>
+<figure><img src="img/mice-print.jpg" width="452" height="452" style="width:100%;max-width:452px;border-radius:4px" alt="Blue 3D printed housing with three open bays in a row and a thin angled arm on each side ending in a small flat block."><figcaption style="margin-top:10px">A printed housing prototype, with three open bays and two angled side arms.</figcaption></figure>
+</div>
+</div></article>
 </main>
 </body></html>
