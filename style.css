@@ -78,7 +78,7 @@ img{display:block;max-width:100%;height:auto}figcaption,.small{font-size:15px;li
 .sum{font-size:clamp(20px,2.1vw,25px);line-height:1.4;margin-top:22px;max-width:36em}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:clamp(12px,3vw,36px);align-items:center;margin-top:28px}.ba figure{display:grid;gap:10px}.ba figure img{width:100%;height:clamp(220px,30vw,380px);object-fit:contain}.ba figcaption{min-height:3em}.ar{width:100%}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(18px,3vw,40px);margin-top:30px}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.nums dd{font-size:clamp(34px,4.8vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}.nums dt{margin-top:6px;font-size:16px;line-height:1.4}
-.split .nums dd{font-size:clamp(30px,3.3vw,42px)}
+.split .nums dd{font-size:clamp(25px,3.3vw,42px)}
 .sk{list-style:none;padding:0;display:grid;gap:24px clamp(20px,3.4vw,44px);margin-top:36px}.sk.two{grid-template-columns:repeat(2,minmax(0,1fr))}.sk.three{grid-template-columns:repeat(3,minmax(0,1fr))}.sk h3,.models h3{font-size:21px}.sk p,.models p{margin-top:5px}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}.sim .sk{margin-top:0}
 .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:26px}.split figure img{width:100%;border-radius:4px}.split figcaption{margin-top:8px}.split .sum{margin-top:0}
