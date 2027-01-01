@@ -1,39 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Choosing a temperature sensor for a heat exchanger | Noah Wondwossen</title>
-<meta name="description" content="The thermistor was fast enough for startup but not yet accurate enough for steady use.">
-<meta property="og:title" content="Choosing a temperature sensor for a heat exchanger | Noah Wondwossen">
-<meta property="og:description" content="The thermistor was fast enough for startup but not yet accurate enough for steady use.">
+<title>Temperature sensors | Noah Wondwossen</title>
+<meta name="description" content="How a four-person team compared three temperature sensors for a prototype heat exchanger.">
+<meta property="og:title" content="Temperature sensors | Noah Wondwossen">
+<meta property="og:description" content="How a four-person team compared three temperature sensors for a prototype heat exchanger.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" id="top" aria-label="Main"><div class="in"><a href="index.html">Noah Wondwossen</a><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a><a href="resume.html">Résumé</a><a href="#contact">Contact</a></div></nav>
+<nav class="top" aria-label="Main"><div class="in"><a href="index.html">Noah Wondwossen</a><a href="index.html">About</a><a href="experience.html">Experience</a><a href="projects.html" aria-current="true">Projects</a></div></nav>
 <main id="main">
-<article class="case" id="thermal"><div class="in">
+<article class="case"><div class="in">
 <h1>Choosing a temperature sensor for a heat exchanger</h1>
 <p class="meta">UVA Thermal Fluids Lab, course project, four-person team. Fall 2026</p>
-<p class="open">Our team compared three sensors for a prototype heat exchanger, during startup and steady operation. We recommended the thermistor for startup trials, but not yet for steady use.</p>
+<p class="open">Our team compared three sensors for a prototype heat exchanger, during startup and steady operation. The thermistor was good enough for startup trials, but not yet for steady use.</p>
 <div class="cols"><div class="txt">
 <div><h3>What I did</h3><p>I did the analysis in MATLAB: least-squares calibration fits, error and uncertainty estimates, and transient response. I also calibrated instruments, collected data with an NI myDAQ and LabVIEW, and compared the results with theory. I worked with my teammates on the measurement circuit and the LabVIEW program, and coauthored the nine-page report.</p></div>
-<div><h3>Why the answer was split</h3><p>The thermistor reached 63% of the temperature change in 2.03 s and 95% in 5.19 s, inside the 5 s and 15 s limits. Its approximate 95% uncertainty was ±1.65 °C, which missed the ±1.0 °C target. We also tested it only to 85 °C, short of the required 100 °C.</p></div>
-<div><h3>What’s still open</h3><p>Each sensor had six calibration readings. The thermistor and RTD curves were fit and checked with the same six points. The thermistor needs validation across 0 to 100 °C with new data. The thermocouple’s reference-junction compensation needs checking, and its response should be sampled at 100 Hz or higher instead of 10 Hz.</p></div>
+<div><h3>Why the answer was split</h3><p>The thermistor was fast enough. It reached 63% of the temperature change in 2.03 s, inside the 5 s limit, and it also met the limit for 95%. But its approximate 95% uncertainty was ±1.65 °C, which missed the ±1.0 °C target. We also tested it only to 85 °C, short of the required 100 °C.</p></div>
+<div><h3>What’s still open</h3><p>Each sensor had six calibration readings. The thermistor and RTD curves were fit and checked with the same six points. The thermistor needs validation across 0 to 100 °C with new data. The thermocouple’s reference-junction compensation needs checking, and its response should be sampled at 100 Hz or higher instead of 10 Hz.</p></div>
 </div>
 <div class="side"><figure><img src="img/thermal-circuit.jpg" width="1364" height="1141" style="width:100%;border-radius:4px" alt="White NI myDAQ data acquisition device wired with red, black, and green leads to a breadboard holding two small labeled components."><figcaption style="margin-top:10px">One of our circuits, with an NI myDAQ wired to a breadboard.</figcaption></figure><div class="fig"><h3>Time to reach 95% of the temperature change</h3>
-<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>Thermistor</span><div style="display:flex;align-items:center;gap:12px"><i class="now" style="width:11.5%;padding:0"></i><b style="font-size:22px;white-space:nowrap">5.19 s</b></div></div>
-<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>RTD</span><div style="display:flex;align-items:center;gap:12px"><i style="width:55%;padding:0"></i><b style="font-size:22px;white-space:nowrap">24.92 s</b></div></div>
-<p class="small">The limit was 15 s. The thermocouple was too fast to time at our 10 Hz sampling rate.</p></div><div class="fig"><h3>What we found</h3><div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Sensor</th><th scope="col">Measured</th><th scope="col">Conclusion</th></tr></thead><tbody>
-<tr><th scope="row">Thermistor</th><td>0.675 °C RMS calibration error, 0 to 85 °C</td><td>Lowest error of the three. Use for startup trials</td></tr>
-<tr><th scope="row">RTD</th><td>2.116 °C RMS calibration error, 0 to 90 °C</td><td>Too slow for startup. Recalibrate before considering it for steady use</td></tr>
-<tr><th scope="row">Type T thermocouple</th><td>Read 9.5 °C low at 80 °C</td><td>Find the cause before using it</td></tr>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>Thermistor</span><div style="display:flex;align-items:center;gap:12px"><i class="now" style="width:11.5%;padding:0"></i><b style="font-size:22px;white-space:nowrap">5.19 s</b></div></div>
+<div class="bar" style="grid-template-columns:5.4em minmax(0,1fr)"><span>RTD</span><div style="display:flex;align-items:center;gap:12px"><i style="width:55%;padding:0"></i><b style="font-size:22px;white-space:nowrap">24.92 s</b></div></div>
+<p class="small">The limit was 15 s. The thermocouple was too fast to time at our 10 Hz sampling rate.</p></div><div class="fig"><h3>What we found</h3><div style="overflow-x:auto"><table class="cmp"><thead><tr><th scope="col">Sensor</th><th scope="col">Measured</th><th scope="col">Conclusion</th></tr></thead><tbody>
+<tr><th scope="row">Thermistor</th><td>0.675 °C RMS calibration error, 0 to 85 °C</td><td>Lowest error of the three</td></tr>
+<tr><th scope="row">RTD</th><td>2.116 °C RMS calibration error, 0 to 90 °C</td><td>Too slow for startup. Recalibrate before considering it for steady use</td></tr>
+<tr><th scope="row">Type T thermocouple</th><td>Read 9.5 °C low at 80 °C</td><td>Find the cause before using it</td></tr>
 </tbody></table></div><p class="small" style="margin-top:14px">The thermistor and RTD errors show how well each curve fit our own readings, not how accurate it would be on new data.</p></div></div>
 </div>
-<p class="back"><a href="index.html#work">Back to projects</a><a href="#contact">Contact me about this project</a></p>
-<nav class="next" aria-label="More projects"><a href="racer.html"><span>Previous project</span>Cutting vehicle mass while reinforcing a failing rod</a><a href="camera-housing.html"><span>Next project</span>Designing a removable camera housing under 3 g</a></nav>
+<p class="back"><a href="projects.html">All projects</a><a href="racer.html">Next: Potential Energy Propulsion Racer</a></p>
 </div></article>
 </main>
-<footer class="contact" id="contact"><div class="in"><h2>Contact</h2>
-<a class="mail" href="mailto:noahwossen24@gmail.com">noahwossen24@gmail.com</a>
-<p><a href="https://www.linkedin.com/in/noah-wondwossen-593a2a325/">Noah Wondwossen on LinkedIn</a></p>
-<p><a href="#top">Back to top</a></p></div></footer>
+<footer class="foot"><div class="in"><a href="mailto:noahwossen24@gmail.com">noahwossen24@gmail.com</a><a href="https://www.linkedin.com/in/noah-wondwossen-593a2a325/">LinkedIn</a></div></footer>
 </body></html>
